@@ -96,10 +96,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ tasks, categories 
             <Clock className="h-4.5 w-4.5 text-indigo-500" />
           </div>
           <p className="mt-3 font-mono text-3xl font-bold text-slate-900 tabular-nums dark:text-white">
-            {metrics.onTimeRate}%
+            {metrics.completed === 0 ? '—' : `${metrics.onTimeRate}%`}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Finished on or before due date
+            {metrics.completed === 0
+              ? 'No completed tasks yet'
+              : 'Finished on or before due date'}
           </p>
         </div>
 

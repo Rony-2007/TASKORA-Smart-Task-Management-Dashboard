@@ -399,7 +399,7 @@ export function loadStore(): TaskoraStore {
       const initial: TaskoraStore = {
         version: 1,
         categories: [...DEFAULT_CATEGORIES],
-        tasks: createSampleTasks(),
+        tasks: [],
         preferences: getDefaultPreferences(),
       };
       saveStore(initial);

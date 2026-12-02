@@ -39,7 +39,7 @@ TASKORA is designed to organize daily priorities, track deadlines without timezo
 - **Breakdowns:** Ranked category completion bars and priority workload distribution across completed vs. pending states.
 
 ### 6. Browser-Local Persistence & Data Portability
-- **Versioned Storage (`taskora_data_v1`):** Safely validates and persists tasks, categories, and user preferences (including Light/Dark theme and active view) in `localStorage`. Seeds realistic sample tasks on first launch.
+- **Versioned Storage (`taskora_data_v1`):** Safely validates and persists tasks, categories, and user preferences (including Light/Dark theme and active view) in `localStorage`. Every new user starts with a clean, empty workspace (with optional one-click sample data in **Data & Backup**).
 - **JSON Backup & Maintenance:** Export your workspace to a `.json` file, import backups in `merge` or `replace` mode, clear completed tasks, restore sample data, or wipe all tasks cleanly.
 
 ---

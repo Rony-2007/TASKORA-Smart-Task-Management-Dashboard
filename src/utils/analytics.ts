@@ -68,7 +68,7 @@ export function computeSummaryMetrics(tasks: Task[], todayStr: string = getToday
     }
   }
   const onTimeRate =
-    completedList.length === 0 ? 100 : Math.round((onTimeCount / completedList.length) * 100);
+    completedList.length === 0 ? 0 : Math.round((onTimeCount / completedList.length) * 100);
 
   const weekDates = new Set(getCurrentWeekDates(todayStr));
   const completedThisWeek = completedList.filter((t) => {

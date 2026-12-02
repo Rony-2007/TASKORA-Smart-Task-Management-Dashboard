@@ -440,6 +440,7 @@ export default function App() {
               }}
               onNavigateAllTasks={() => handleSelectView('tasks')}
               onNavigateCalendar={() => handleSelectView('calendar')}
+              onLoadSamples={handleRestoreSamples}
             />
           )}
 
