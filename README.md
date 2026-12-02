@@ -39,7 +39,8 @@ TASKORA is designed to organize daily priorities, track deadlines without timezo
 - **Breakdowns:** Ranked category completion bars and priority workload distribution across completed vs. pending states.
 
 ### 6. Browser-Local Persistence & Data Portability
-- **Versioned Storage (`taskora_data_v1`):** Safely validates and persists tasks, categories, and user preferences (including Light/Dark theme and active view) in `localStorage`. Every new user starts with a clean, empty workspace (with optional one-click sample data in **Data & Backup**).
+- **Fresh Start by Default:** Every new user launches into a clean, empty workspace (`0` tasks) ready for immediate planning, with a one-click **Load Sample Tasks** option on the Overview empty state (or inside **Data & Backup**) if you want to explore demo data.
+- **Versioned Storage (`taskora_data_v1`):** Safely validates and persists tasks, categories, and user preferences (Light/Dark theme and active view) in `localStorage`.
 - **JSON Backup & Maintenance:** Export your workspace to a `.json` file, import backups in `merge` or `replace` mode, clear completed tasks, restore sample data, or wipe all tasks cleanly.
 
 ---
@@ -82,14 +83,14 @@ TASKORA is designed to organize daily priorities, track deadlines without timezo
     ├── utils/
     │   ├── analytics.ts        # Streak, on-time rate, daily activity, and breakdown math
     │   ├── date.ts             # Timezone-safe local YYYY-MM-DD calendar utilities
-    │   └── storage.ts          # localStorage validation, seeding, and JSON import/export
+    │   └── storage.ts          # localStorage validation, sample data, and JSON import/export
     └── components/
         ├── AllTasksView.tsx    # Search, multi-filter toolbar, sorting, and task list
         ├── AnalyticsView.tsx   # KPI metrics, 7D/14D SVG chart, and distribution bars
         ├── CalendarView.tsx    # Monthly grid with SVG progress rings & Day Agenda panel
-        ├── CategoryManagerModal.tsx
-        ├── ConfirmDialog.tsx
-        ├── DataManagementModal.tsx
+        ├── CategoryManagerModal.tsx # Create/delete categories with safe task reassignment
+        ├── ConfirmDialog.tsx   # Accessible in-app confirmation modal
+        ├── DataManagementModal.tsx  # JSON export/import and workspace reset controls
         ├── MobileNav.tsx       # Responsive mobile header, drawer, and bottom tab bar
         ├── OverviewView.tsx    # Home dashboard, KPIs, queues, and weekly momentum
         ├── Sidebar.tsx         # Desktop 240px navigation sidebar
@@ -128,6 +129,13 @@ TASKORA is designed to organize daily priorities, track deadlines without timezo
    ```bash
    npm run preview
    ```
+
+### Deployment (Vercel)
+
+Because TASKORA is a 100% static client-side React + Vite application, it deploys directly to Vercel with zero environment variables required:
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Install Command:** `npm install`
 
 ---
 
